@@ -1,0 +1,21 @@
+version: 3.8
+
+services:
+  postgres:
+    image: postgres
+    container_name: blitz_db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: root
+      POSTGRES_PASSWORD: root
+      POSTGRES_DB: ticket-blitz
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks:
+      - ticketblitz-net
+
+networks:
+  ticketblitz-net:
+    name: ticketblitz-net
+    driver: bridge
